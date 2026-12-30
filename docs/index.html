@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImpactSense · Earthquake intelligence</title>
+<meta name="description" content="Explore USGS earthquakes, map peak shaking and compare two trained LightGBM models in your browser.">
+<link rel="icon" href="brand.svg">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="leaflet.js"></script>
+<script defer src="predict.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><img src="brand.svg" width="202" alt="ImpactSense"><nav>
+<button id="help">Quick tour</button><a href="https://github.com/pranavdattasharma/ImpactSense">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Earthquake intelligence</h1>
+<p>Explore recorded events. Select a marker or row to compare both models.</p></div>
+<button id="ask" class="accent">Ask ImpactSense</button>
+</section>
+<form id="controls">
+<label>Source<select id="source"><option value="4.5_month">USGS · M4.5+ past month</option><option value="2.5_day">USGS · M2.5+ past day</option><option value="4.5_day">USGS · M4.5+ past day</option><option value="2.5_week">USGS · M2.5+ past week</option><option value="significant_month">USGS · Significant this month</option><option value="history">Historical search</option><option value="sample">Saved sample</option><option value="csv">Upload CSV</option></select></label>
+<label>Active model<select id="model"><option value="v2">V2 · Peak shaking</option><option value="v1">V1 · Damage potential</option></select></label>
+<label>Place<input id="place" type="search" placeholder="Try Japan"></label>
+<label>Band<select id="filter"><option value="">All bands</option><option>High</option><option>Moderate</option><option>Low</option><option>Outside range</option></select></label>
+<button type="button" id="reset">Reset filters</button>
+<div id="dates" class="row" hidden><label>From (UTC)<input id="from" type="date" value="2023-02-01" required></label><label>Through (UTC)<input type="date" id="to" value="2023-02-28" required></label><label>Minimum magnitude<input id="min" type="number" step="0.1" min="0" max="10" value="4.5" required></label><button class="accent">Search USGS</button></div>
+<div class="row" id="upload" hidden><input id="file" type="file" accept=".csv"><a download href="template.csv">CSV template ↓</a><span>Files stay in this browser. Up to 5,000 rows.</span></div>
+</form>
+<div class="row status"><span id="status" role="status">Loading the earthquake catalog…</span><button id="refresh">Refresh</button></div>
+<div id="metrics"></div>
+<section class="split">
+<article class="mapcard">
+<div class="row spread"><h2>Epicenters</h2><div id="legend" class="row"></div></div>
+<div id="map" aria-label="Map of earthquakes"></div>
+<small>Size indicates magnitude · Low &lt; 4 · Moderate 4 to below 6 · High ≥ 6 · Gray means outside V2 coverage.</small>
+</article>
+<article class="detail"><div class="row spread"><h2>Compare predictions</h2><button id="save">Report ↓</button></div>
+<div id="selected" aria-live="polite"></div></article>
+</section>
+<article><h2 id="countryTitle">High events by location</h2><div id="countries"></div><small>Place labels can include offshore events. A match does not establish countrywide risk or confirmed damage.</small></article>
+<article><div class="row spread"><h2>Earthquake records</h2><button id="export">Export CSV ↓</button></div>
+<div class="tablewrap"><table><thead><tr><th>Place</th><th>UTC</th><th>Magnitude</th><th>Depth</th><th>V1 score</th><th>V2 MMI</th><th>Active band</th></tr></thead><tbody id="records"></tbody></table></div>
+<button id="more">Show more</button></article>
+<footer>Built by Pranav Datta Sharma · <a href="https://earthquake.usgs.gov/earthquakes/search/">USGS catalog</a> · <a href="https://github.com/pranavdattasharma/ImpactSense#model-evaluation">Model evaluation</a><p>For learning and research. ImpactSense cannot predict future earthquakes or confirm losses. The browser edition runs both trained models locally.</p></footer>
+</main>
+<dialog id="guide"><button class="close">Close</button><h2>Explore ImpactSense</h2>
+<ol><li>Choose a USGS feed or Historical search. Try February 2023 and magnitude 4.5.</li><li>Select a circle or a record. V1 learned a formula, while V2 learned from USGS ShakeMap intensity. The numbers use different scales.</li><li>Switch Active model and select High. The map, table and locations follow the selection.</li><li>Save a report or export all filtered events. CSV uploads stay on your device.</li></ol>
+<p>V2 estimates peak Modified Mercalli Intensity (MMI). V1 was trained on M5.5–9.1. V2 covers M2.5–8.2 and depths from −3.37 to 670.81 km. Estimates outside its coverage are withheld.</p>
+<button id="try" class="accent">Try a historical search</button></dialog>
+<dialog id="chat"><button class="close">Close</button><h2>Ask ImpactSense</h2>
+<p>Local data guide · Uses your current filters and selected event.</p>
+<div class="row" id="questions"><button>Why do the models differ?</button><button>Which countries have High events?</button><button>Strongest earthquake?</button><button>How do I use this?</button></div>
+<div id="replies" aria-live="polite"></div>
+<form id="question"><input id="query" maxlength="300" placeholder="Ask about the data" aria-label="Question" required><button class="accent">Ask</button></form></dialog>
+</body></html>

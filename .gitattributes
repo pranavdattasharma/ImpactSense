@@ -1,0 +1,8 @@
+*.pkl binary
+*.gz binary
+models/shaking_v2.txt -text
+*.py text eol=lf
+*.cmd text eol=crlf
+
+*.bin binary
+*.png binary

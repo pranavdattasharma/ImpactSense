@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
+  <rect x="2" y="3" width="42" height="42" rx="12" fill="#39D9BB"/>
+  <path d="M7 25h7l4-10 5 20 5-25 4 15h7" stroke="#091321" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="33" fill="#EDF5FC" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="29">Impact<tspan fill="#39D9BB">Sense</tspan></text>
+</svg>

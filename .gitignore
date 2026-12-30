@@ -1,24 +1,18 @@
-# Python virtual environments
-venv/
-.venv/
-
-# Python cache
 __pycache__/
-*.pyc
-
-# Environment variables and secrets
+*.py[cod]
+.venv/
+venv/
 .env
+.env.*
 .streamlit/secrets.toml
-
-# IDE files
-.vscode/
-
-# Git
-.git/
-
-# Temporary files
+*.zip
 *.log
-.DS_Store
-
-# Large generated model
+.qa/
+.release-test/
+.local-python
+training/
 models/data_preprocessing_pipeline.pkl
+models/app.py
+models/train.py
+.pytest_cache/
+.vscode/

@@ -1,0 +1,18 @@
+name: impactsense-local
+services:
+  dashboard:
+    build: .
+    image: impactsense-local:latest
+    ports:
+      - "127.0.0.1:${IMPACTSENSE_PORT:-8503}:8501"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    init: true
+    cpus: 2.0
+    mem_limit: 1536m
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
